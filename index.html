@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#111827" />
+  <meta name="description" content="LAMA Road Copilot - prueba controlada Neiva a Villavicencio" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+  <title>LAMA Road Copilot</title>
+</head>
+<body>
+  <header class="hero">
+    <div>
+      <p class="eyebrow">RIDE TEST · v0.1</p>
+      <h1>LAMA Road Copilot</h1>
+      <p class="subtitle">Neiva → Villavicencio · Jueves 13 de agosto de 2026</p>
+    </div>
+    <button id="installBtn" class="ghost hidden" type="button">Instalar</button>
+  </header>
+
+  <main>
+    <section class="card route-card">
+      <div class="route-topline">
+        <div>
+          <span class="label">RODADA</span>
+          <h2>Neiva → Villavicencio</h2>
+        </div>
+        <span class="pill">PRUEBA CONTROLADA</span>
+      </div>
+      <p class="muted">Esta versión no reemplaza la navegación ni las fuentes oficiales. Organiza la información útil para la rodada y abre Google Maps o Waze cuando se necesita navegación.</p>
+      <div class="actions two">
+        <button class="primary" data-open="google">Abrir en Google Maps</button>
+        <button class="secondary" data-open="waze">Abrir en Waze</button>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card tap-card" data-section="briefing">
+        <div class="icon">AI</div><div><span class="label">COPILOTO</span><h3>Briefing del viaje</h3><p>Resumen compacto de ruta, clima, servicios y precauciones.</p></div>
+      </article>
+      <article class="card tap-card" data-section="checklist">
+        <div class="icon">✓</div><div><span class="label">ANTES DE SALIR</span><h3>Checklist</h3><p>Moto, piloto y coordinación de la rodada.</p></div>
+      </article>
+      <article class="card tap-card" data-section="services">
+        <div class="icon">⌖</div><div><span class="label">EN LA RUTA</span><h3>Servicios</h3><p>Gasolina, comida, talleres, hospitales y hospedaje.</p></div>
+      </article>
+      <article class="card tap-card" data-section="weather">
+        <div class="icon">°</div><div><span class="label">CLIMA</span><h3>Clima por trayecto</h3><p>Módulo preparado para datos dinámicos.</p></div>
+      </article>
+      <article class="card tap-card" data-section="road">
+        <div class="icon">!</div><div><span class="label">MOVILIDAD</span><h3>Estado vial</h3><p>Acceso a fuentes oficiales y registro de novedades.</p></div>
+      </article>
+      <article class="card emergency-card" id="sosCard">
+        <div class="icon emergency">SOS</div><div><span class="label">SEGURIDAD</span><h3>Emergencia</h3><p>Genera un mensaje con tu ubicación para compartir.</p></div>
+      </article>
+    </section>
+
+    <section id="briefing" class="panel card hidden">
+      <div class="panel-head"><div><span class="label">COPILOTO IA · DEMO</span><h2>Briefing de salida</h2></div><button class="close" aria-label="Cerrar">×</button></div>
+      <div class="notice">En esta v0.1 el briefing usa reglas y datos cargados en la prueba. El siguiente paso es conectarlo a clima, estado vial y lugares en tiempo real.</div>
+      <div id="briefingOutput" class="briefing-list"></div>
+      <button id="refreshBriefing" class="primary full">Generar briefing</button>
+    </section>
+
+    <section id="checklist" class="panel card hidden">
+      <div class="panel-head"><div><span class="label">PRE-RIDE CHECK</span><h2>Antes de rodar</h2></div><button class="close" aria-label="Cerrar">×</button></div>
+      <div id="checklistItems" class="checklist"></div>
+      <div class="progress"><div id="progressBar"></div></div>
+      <p id="progressText" class="muted"></p>
+      <button id="resetChecklist" class="ghost full">Reiniciar checklist</button>
+    </section>
+
+    <section id="services" class="panel card hidden">
+      <div class="panel-head"><div><span class="label">ROAD SERVICES</span><h2>Buscar sobre la ruta</h2></div><button class="close" aria-label="Cerrar">×</button></div>
+      <div class="service-grid">
+        <button data-search="gas station">⛽<span>Gasolineras</span></button>
+        <button data-search="restaurant">🍴<span>Restaurantes</span></button>
+        <button data-search="motorcycle repair">🔧<span>Taller / montallantas</span></button>
+        <button data-search="hospital">🏥<span>Hospitales</span></button>
+        <button data-search="hotel">🛏<span>Hospedaje</span></button>
+        <button data-search="tourist attraction">📍<span>Turismo</span></button>
+      </div>
+      <p class="muted tiny">La v0.1 abre búsquedas contextuales en Google Maps. La v0.2 consultará Places sobre la polilínea de la ruta y filtrará por desvío.</p>
+    </section>
+
+    <section id="weather" class="panel card hidden">
+      <div class="panel-head"><div><span class="label">CLIMA</span><h2>Pronóstico por trayecto</h2></div><button class="close" aria-label="Cerrar">×</button></div>
+      <div class="timeline">
+        <div><strong>Neiva</strong><span>Origen</span><em>Conectar API</em></div>
+        <div><strong>Tramo intermedio 1</strong><span>Ruta</span><em>Conectar API</em></div>
+        <div><strong>Tramo intermedio 2</strong><span>Ruta</span><em>Conectar API</em></div>
+        <div><strong>Villavicencio</strong><span>Destino</span><em>Conectar API</em></div>
+      </div>
+      <div class="notice">La estructura ya está lista. Para el jueves podemos cargar el pronóstico real automáticamente al configurar la API meteorológica.</div>
+    </section>
+
+    <section id="road" class="panel card hidden">
+      <div class="panel-head"><div><span class="label">ROAD INTELLIGENCE</span><h2>Estado de la vía</h2></div><button class="close" aria-label="Cerrar">×</button></div>
+      <div class="road-status"><span class="status-dot"></span><div><strong>Validación requerida antes de salir</strong><p>Consultar cierres, pasos restringidos, derrumbes, accidentes y novedades oficiales.</p></div></div>
+      <div class="actions two">
+        <a class="primary button-link" href="https://www.invias.gov.co/" target="_blank" rel="noopener">Abrir INVÍAS</a>
+        <a class="secondary button-link" href="https://www.ani.gov.co/" target="_blank" rel="noopener">Abrir ANI</a>
+      </div>
+      <label class="field"><span>Novedad conocida por el grupo</span><textarea id="roadNote" placeholder="Ej.: paso a un carril, accidente, derrumbe, cierre..."></textarea></label>
+      <button id="saveRoadNote" class="ghost full">Guardar nota local</button>
+    </section>
+
+    <section id="sos" class="panel card hidden">
+      <div class="panel-head"><div><span class="label">EMERGENCIA</span><h2>Compartir ubicación</h2></div><button class="close" aria-label="Cerrar">×</button></div>
+      <div class="sos-box">
+        <p id="sosStatus">Pulsa el botón para obtener tu ubicación actual y preparar el mensaje.</p>
+        <button id="generateSOS" class="sos-btn">GENERAR SOS</button>
+        <textarea id="sosMessage" readonly placeholder="El mensaje aparecerá aquí"></textarea>
+        <button id="shareSOS" class="primary full" disabled>Compartir mensaje</button>
+      </div>
+      <p class="muted tiny">Función experimental. Ante una emergencia real, utiliza también los canales oficiales de atención disponibles en tu ubicación.</p>
+    </section>
+
+    <section class="card feedback">
+      <span class="label">AL TERMINAR LA RODADA</span>
+      <h2>¿Nos sirvió?</h2>
+      <p>La prueba tiene un propósito: saber qué información realmente ayuda en carretera.</p>
+      <div class="rating" aria-label="Calificación de utilidad">
+        <button data-rate="1">★</button><button data-rate="2">★</button><button data-rate="3">★</button><button data-rate="4">★</button><button data-rate="5">★</button>
+      </div>
+      <label class="field"><span>¿Qué hizo falta?</span><textarea id="feedbackText" placeholder="Escribe una recomendación corta"></textarea></label>
+      <button id="shareFeedback" class="secondary full">Compartir retroalimentación</button>
+    </section>
+  </main>
+
+  <footer><strong>LAMA Road Copilot</strong><span>Prueba controlada · v0.1</span></footer>
+  <script src="app.js"></script>
+</body>
+</html>
