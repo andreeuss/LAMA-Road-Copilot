@@ -1,11 +1,16 @@
 {
-  "name":"LAMA Road Copilot",
-  "short_name":"LAMA Copilot",
-  "description":"Prueba controlada de copiloto de ruta para motociclistas LAMA",
-  "start_url":"./",
-  "display":"standalone",
-  "background_color":"#f4f6f8",
-  "theme_color":"#111827",
-  "orientation":"portrait-primary",
-  "icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+  "name": "L.A.M.A. Road Copilot · Capítulo Neiva",
+  "short_name": "LAMA Copilot",
+  "description": "PWA de prueba del Capítulo Neiva para preparar rodadas, consultar servicios y apoyar la seguridad en ruta.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#080808",
+  "theme_color": "#080808",
+  "orientation": "any",
+  "icons": [
+    {"src":"assets/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any maskable"},
+    {"src":"assets/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}
+  ]
 }

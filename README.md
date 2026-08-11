@@ -1,41 +1,34 @@
-# LAMA Road Copilot — Ride Test v0.1
+# L.A.M.A. Road Copilot · Capítulo Neiva — v0.2
 
-Prueba controlada para la rodada **Neiva → Villavicencio, jueves 13 de agosto de 2026**.
+PWA de prueba controlada para preparar rodadas, consultar servicios y apoyar funciones básicas de seguridad en carretera.
 
-## Qué funciona en esta versión
-- PWA instalable cuando se sirve por HTTPS o localhost.
-- Apertura de la ruta en Google Maps y Waze.
-- Briefing estructurado de prueba.
-- Checklist persistente en el celular.
-- Búsqueda contextual de gasolineras, restaurantes, talleres/montallantas, hospitales, hospedaje y turismo.
-- Accesos a INVÍAS y ANI.
-- Nota local de novedad vial, integrada al briefing.
-- SOS experimental con geolocalización y Web Share.
-- Retroalimentación de la rodada.
-- Caché PWA para abrir la interfaz aun con conectividad limitada.
+## v0.2
 
-## Qué queda preparado para v0.2
-- Google Routes API / cálculo de ruta estructurado.
-- Google Places Search Along Route.
-- Weather API por puntos y hora estimada de paso.
-- Motor de reglas con niveles de prioridad.
-- Briefing de IA alimentado solo con datos verificados.
-- Estado vial automatizado desde fuentes oficiales cuando exista un mecanismo técnico confiable.
+- Identidad visual L.A.M.A. Capítulo Neiva.
+- Barcino como ícono y figura del copiloto.
+- Origen, destino y fecha opcional configurables.
+- Uso opcional de GPS como origen.
+- Apertura de ruta en Google Maps y Waze.
+- Modo Ruta simplificado para móvil horizontal / soporte externo.
+- Servicios rápidos en Google Maps.
+- Checklist persistente y disponible offline.
+- Briefing local de Barcino mediante reglas.
+- Estado vial con acceso a INVÍAS/ANI y nota local.
+- SOS experimental: mantener 3 segundos, confirmar, obtener GPS y compartir mensaje.
+- Compartir rodada y retroalimentación.
+- Iconos PWA 192x192, 512x512 y Apple Touch Icon.
 
-## Cómo probar localmente
-Un Service Worker no funciona abriendo `index.html` con doble clic. Sirve la carpeta en localhost, por ejemplo:
+## No incluido todavía
 
-```bash
-python -m http.server 8080
-```
+- Clima en tiempo real.
+- Estado vial automatizado.
+- IA generativa conectada a backend.
+- Seguimiento de grupo tipo Life360.
+- Detección automática de caída.
+- Integración nativa con Android Auto o Apple CarPlay.
 
-Luego abre `http://localhost:8080`.
+## Publicación en GitHub Pages
 
-## Cómo compartir por enlace
-Publicar la carpeta estática en un hosting HTTPS como GitHub Pages. La misma URL funciona en Android, iPhone y PC. En Android/Chrome aparecerá la opción de instalar la PWA cuando se cumplan los criterios del navegador.
+Reemplazar el contenido de la raíz del repositorio por estos archivos y conservar la carpeta `assets`.
 
-## QR
-Después de publicar, el QR debe codificar exactamente la URL pública. No se incluyó un QR falso con una URL temporal para evitar distribuir un enlace incorrecto.
-
-## Seguridad
-El SOS es una ayuda experimental y depende de permisos, GPS, conectividad y funciones del dispositivo. No sustituye los canales oficiales de emergencia ni garantiza detección o entrega de mensajes.
+La aplicación requiere HTTPS para que geolocalización y capacidades PWA funcionen de forma adecuada. GitHub Pages ya provee HTTPS en el dominio publicado.
